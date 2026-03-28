@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Auditoría — Miami Luxury Motors</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0a0a0a;
+    color: #e0e0e0;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 32px 24px 60px;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+    letter-spacing: 0.02em;
+  }
+  .meta {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 32px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .meta span { color: #D4AF37; }
+
+  /* Summary bar */
+  .summary-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+  .summary-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid;
+  }
+  .pill-red    { background: rgba(239,68,68,0.1);  border-color: rgba(239,68,68,0.4);  color: #f87171; }
+  .pill-orange { background: rgba(251,146,60,0.1); border-color: rgba(251,146,60,0.4); color: #fb923c; }
+  .pill-yellow { background: rgba(234,179,8,0.1);  border-color: rgba(234,179,8,0.4);  color: #facc15; }
+  .pill-blue   { background: rgba(96,165,250,0.1); border-color: rgba(96,165,250,0.4); color: #60a5fa; }
+  .pill-num { font-size: 20px; font-weight: 800; }
+
+  /* Category sections */
+  .category {
+    margin-bottom: 28px;
+    border: 1px solid #1e1e1e;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: #111;
+    border-bottom: 1px solid #1e1e1e;
+    cursor: pointer;
+    user-select: none;
+  }
+  .category-header:hover { background: #161616; }
+  .cat-icon { font-size: 18px; }
+  .cat-title { font-weight: 700; font-size: 14px; color: #fff; flex: 1; }
+  .cat-count {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+  }
+  .count-red    { background: rgba(239,68,68,0.15);  color: #f87171; }
+  .count-orange { background: rgba(251,146,60,0.15); color: #fb923c; }
+  .count-yellow { background: rgba(234,179,8,0.15);  color: #facc15; }
+  .count-blue   { background: rgba(96,165,250,0.15); color: #60a5fa; }
+  .cat-arrow { color: #444; font-size: 12px; transition: transform 0.2s; }
+  .category.open .cat-arrow { transform: rotate(90deg); }
+
+  .category-body {
+    display: none;
+    padding: 8px 0;
+  }
+  .category.open .category-body { display: block; }
+
+  /* Issue items */
+  .issue {
+    display: grid;
+    grid-template-columns: 6px 1fr;
+    gap: 0 14px;
+    padding: 12px 18px;
+    border-bottom: 1px solid #141414;
+    align-items: start;
+  }
+  .issue:last-child { border-bottom: none; }
+  .issue:hover { background: #0e0e0e; }
+  .issue-bar { width: 3px; border-radius: 3px; margin-top: 4px; height: 100%; min-height: 18px; }
+  .bar-red    { background: #ef4444; }
+  .bar-orange { background: #f97316; }
+  .bar-yellow { background: #eab308; }
+  .bar-blue   { background: #3b82f6; }
+
+  .issue-content {}
+  .issue-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e0e0;
+    margin-bottom: 3px;
+  }
+  .issue-desc {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.55;
+  }
+  .issue-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-bottom: 4px;
+    background: #1a1a1a;
+    color: #888;
+    border: 1px solid #252525;
+  }
+  .tag-page { color: #D4AF37; border-color: rgba(212,175,55,0.3); background: rgba(212,175,55,0.06); }
+
+  .legend {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #555;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  .section-note {
+    font-size: 12px;
+    color: #444;
+    padding: 10px 18px;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<h1>Auditoría Web — Miami Luxury Motors</h1>
+<p class="meta">Revisión completa · <span>27 hallazgos</span> en 5 páginas</p>
+
+<div class="summary-bar">
+  <div class="summary-pill pill-red">
+    <span class="pill-num">4</span> Bugs / Errores críticos
+  </div>
+  <div class="summary-pill pill-orange">
+    <span class="pill-num">8</span> UX / Navegación
+  </div>
+  <div class="summary-pill pill-yellow">
+    <span class="pill-num">7</span> Visual / Diseño
+  </div>
+  <div class="summary-pill pill-blue">
+    <span class="pill-num">8</span> SEO / Performance
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div> Crítico — rompe funcionalidad</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#f97316"></div> Alto — impacta experiencia</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#eab308"></div> Medio — mejora visual</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div> Bajo — optimización</div>
+</div>
+
+<!-- ══════ BUGS ══════ -->
+<div class="category open">
+  <div class="category-header" onclick="this.closest('.category').classList.toggle('open')">
+    <span class="cat-icon">🔴</span>
+    <span class="cat-title">Bugs y Errores de Código</span>
+    <span class="cat-count count-red">4 críticos</span>
+    <span class="cat-arrow">›</span>
+  </div>
+  <div class="category-body">
+    <div class="issue">
+      <div class="issue-bar bar-red"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">contacto.html · línea 150</span>
+        <div class="issue-title">ID duplicado en el mismo elemento</div>
+        <div class="issue-desc">El <code>&lt;select&gt;</code> de vehículo tiene <strong>dos atributos id</strong> en el mismo tag: <code>id="cf-vehiculo"</code> y <code>id="cf-vehiculo-select"</code>. HTML inválido — solo se respeta el primero; el JS que busque el segundo ID fallará silenciosamente.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-red"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">styles.css / main.js — raíz</span>
+        <div class="issue-title">Archivos huérfanos nunca cargados</div>
+        <div class="issue-desc"><code>styles.css</code> y <code>main.js</code> en la raíz del proyecto no están linkeados en ninguna página. Confunden sobre qué CSS/JS está activo. Pueden causar que alguien edite el archivo incorrecto.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-red"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">Todas las páginas</span>
+        <div class="issue-title">Links absolutos — no funcionan al abrir en local (file://)</div>
+        <div class="issue-desc">Todos los href usan rutas absolutas como <code>/catalogo.html</code>, <code>/index.html</code>. Esto funciona en servidor, pero al abrir los archivos directamente en el browser (doble clic) todos los links fallan. Considerar usar rutas relativas.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-red"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">contacto.html — Google Maps</span>
+        <div class="issue-title">Embed de mapa con coordenadas inválidas</div>
+        <div class="issue-desc">El iframe del mapa usa <code>place_id=0x0:0x0</code>, que es un placeholder vacío. El mapa no muestra el pin real del negocio — aparece en el medio del océano o en un punto aleatorio.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ UX ══════ -->
+<div class="category open">
+  <div class="category-header" onclick="this.closest('.category').classList.toggle('open')">
+    <span class="cat-icon">🟠</span>
+    <span class="cat-title">UX y Experiencia de Usuario</span>
+    <span class="cat-count count-orange">8 hallazgos</span>
+    <span class="cat-arrow">›</span>
+  </div>
+  <div class="category-body">
+    <div class="issue">
+      <div class="issue-bar bar-orange"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">auto-detalle.html</span>
+        <div class="issue-title">Botón "Agendar Test Drive" sin acción</div>
+        <div class="issue-desc">Es un <code>&lt;button&gt;</code> sin <code>href</code> ni handler de JS visible. Al hacer click no pasa nada. Para un negocio de lujo, este es un punto de conversión clave que está roto.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-orange"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">contacto.html / auto-detalle.html</span>
+        <div class="issue-title">Formularios no envían datos reales</div>
+        <div class="issue-desc">Ambos formularios simulan éxito pero no hacen ningún request. Un lead de $300k+ que llena el formulario no llega nunca al vendedor. Necesita al menos integración con Formspree, EmailJS, o similar.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-orange"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">Footer — todas las páginas</span>
+        <div class="issue-title">Redes sociales y links legales apuntan a "#"</div>
+        <div class="issue-desc">Instagram, Facebook, YouTube, "Política de Privacidad" y "Términos de Uso" apuntan todos a <code>#</code>. Un cliente que busca verificar la legitimidad del negocio en redes o leer la política de privacidad no puede hacerlo.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-orange"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">index.html</span>
+        <div class="issue-title">Stats duplicadas — Hero y About Mini</div>
+        <div class="issue-desc">Los números "15+ Años", "800+ Vehículos", "98% Satisfacción" aparecen dos veces en la misma página: una en el hero bar y otra en la sección About Mini. Baja la percepción de calidad editorial.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-orange"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">catalogo.html</span>
+        <div class="issue-title">Rango de año hardcodeado a 2024 — desactualizado</div>
+        <div class="issue-desc">Los filtros de año tienen <code>max="2024"</code> hardcodeado. En 2026 esto impide filtrar por vehículos más nuevos. Debería ser dinámico (<code>new Date().getFullYear()</code>).</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-orange"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">auto-detalle.html</span>
+        <div class="issue-title">img alt vacío en la imagen principal del vehículo</div>
+        <div class="issue-desc"><code>&lt;img id="gallery-main-img" alt=""&gt;</code> — La imagen principal de cada auto no tiene alt text. Debería ser llenado dinámicamente por JS con marca + modelo + año para accesibilidad y SEO.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-orange"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">Footer</span>
+        <div class="issue-title">Copyright hardcodeado a "© 2024"</div>
+        <div class="issue-desc">El footer dice "© 2024" pero estamos en 2026. Pequeño detalle que erosiona la credibilidad de la marca. Fácil fix: renderizarlo dinámicamente con JS.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-orange"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">Brand Ticker — index.html</span>
+        <div class="issue-title">Bugatti en el ticker pero sin inventario Bugatti</div>
+        <div class="issue-desc">El ticker promociona "BUGATTI" pero no existe ningún Bugatti en el inventario de 15 autos. Si un cliente lo busca en el catálogo y no encuentra, genera decepción y desconfianza.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ VISUAL ══════ -->
+<div class="category open">
+  <div class="category-header" onclick="this.closest('.category').classList.toggle('open')">
+    <span class="cat-icon">🟡</span>
+    <span class="cat-title">Visual y Diseño</span>
+    <span class="cat-count count-yellow">7 hallazgos</span>
+    <span class="cat-arrow">›</span>
+  </div>
+  <div class="category-body">
+    <div class="issue">
+      <div class="issue-bar bar-yellow"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">Todas las páginas — CRÍTICO VISUAL</span>
+        <div class="issue-title">⚠️ Mismas 5 fotos recicladas en los 15 autos</div>
+        <div class="issue-desc">Todos los vehículos comparten el mismo set de 5 imágenes Unsplash de autos genéricos. Un Rolls-Royce Cullinan tiene la foto de un Lamborghini, y viceversa. Esto destruye la credibilidad de un catálogo de lujo. Es el fallo visual más grave.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-yellow"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">nosotros.html</span>
+        <div class="issue-title">Imagen duplicada en la sección intro</div>
+        <div class="issue-desc">La sección intro de Nosotros usa exactamente la misma URL de imagen (<code>photo-1492144534655</code>) para la imagen principal y para el fondo del hero. Dos fotos idénticas en la misma vista se ve como un error de descuido.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-yellow"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">index.html — Testimonios</span>
+        <div class="issue-title">Avatares de iniciales en sección premium</div>
+        <div class="issue-desc">Los testimonios usan initials ("RG", "MV", "SL") sobre fondo degradado dorado. Para una marca que vende autos de $300k–$800k, este componente se ve genérico. Fotos reales o un tratamiento más refinado elevaría la sección.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-yellow"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">index.html — Process</span>
+        <div class="issue-title">Línea conectora del proceso se rompe en tablet</div>
+        <div class="issue-desc">La línea horizontal <code>::before</code> que conecta los 4 pasos está fijada para un grid de 4 columnas. Al pasar a 2 columnas en tablet (≤1100px), el código oculta la línea (<code>display:none</code>), pero queda visualmente vacío sin ningún conector alternativo.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-yellow"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">Todas — Hero mini</span>
+        <div class="issue-title">Hero de páginas internas demasiado bajo (320px)</div>
+        <div class="issue-desc">El hero-mini de Catálogo, Nosotros, Contacto tiene solo 320px de alto. Se ve comprimido comparado con la grandiosidad del hero de inicio. Subir a 380–420px y aumentar la opacidad de la imagen daría más presencia.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-yellow"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">nosotros.html</span>
+        <div class="issue-title">Estilos inline dispersos por el HTML</div>
+        <div class="issue-desc">Múltiples estilos inline en el HTML: <code>style="background:var(--black-rich)"</code>, <code>style="font-size:0.85em..."</code>, <code>style="margin-top:56px"</code>. Mezclar estilos inline con CSS externo dificulta el mantenimiento.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-yellow"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">data/autos.js</span>
+        <div class="issue-title">Formato de precio usa locale "es-AR" en vez de "en-US"</div>
+        <div class="issue-desc"><code>toLocaleString('es-AR')</code> para un negocio en Miami puede mostrar separadores distintos. En Argentina el punto es separador de miles y la coma es decimal, lo opuesto al estándar americano. Debería ser <code>'en-US'</code>.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ SEO/PERF ══════ -->
+<div class="category open">
+  <div class="category-header" onclick="this.closest('.category').classList.toggle('open')">
+    <span class="cat-icon">🔵</span>
+    <span class="cat-title">SEO y Performance</span>
+    <span class="cat-count count-blue">8 hallazgos</span>
+    <span class="cat-arrow">›</span>
+  </div>
+  <div class="category-body">
+    <div class="issue">
+      <div class="issue-bar bar-blue"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">Todas las páginas</span>
+        <div class="issue-title">Sin favicon</div>
+        <div class="issue-desc">Ninguna página tiene <code>&lt;link rel="icon"&gt;</code>. El browser muestra el ícono genérico. Para una marca de lujo, un favicon bien diseñado (ej: el diamante dorado de la marca) es un detalle de profesionalismo.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-blue"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">Todas las páginas</span>
+        <div class="issue-title">Sin meta og:image (Open Graph)</div>
+        <div class="issue-desc">No hay <code>&lt;meta property="og:image"&gt;</code>. Al compartir un link en WhatsApp, Instagram o redes, no aparece ninguna preview de imagen — solo texto. Para un catálogo de autos de lujo esto es una oportunidad perdida enorme.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-blue"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">auto-detalle.html</span>
+        <div class="issue-title">Title y description genéricos — no se actualizan por JS</div>
+        <div class="issue-desc">La página de detalle tiene <code>&lt;title&gt;Detalle del Vehículo&lt;/title&gt;</code> hardcodeado. El JS debería actualizar el title con marca + modelo para que cada auto sea indexable por SEO: "Ferrari SF90 Stradale 2022 — Miami Luxury Motors".</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-blue"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">base.css</span>
+        <div class="issue-title">Google Fonts con @import CSS — bloquea render</div>
+        <div class="issue-desc">Las fuentes se cargan con <code>@import url(...)</code> dentro del CSS, lo cual es el método más lento posible. Debería ser un <code>&lt;link rel="preconnect"&gt;</code> más un <code>&lt;link rel="stylesheet"&gt;</code> directo en el HTML para carga paralela.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-blue"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">Todas las páginas</span>
+        <div class="issue-title">Sin datos estructurados (Schema.org)</div>
+        <div class="issue-desc">No hay JSON-LD para <code>LocalBusiness</code>, <code>AutoDealer</code>, ni <code>Vehicle</code>. Los datos estructurados permiten que Google muestre rich snippets: horarios, dirección, reseñas. Un concesionario de lujo sin esto pierde visibilidad en búsquedas locales.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-blue"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">Proyecto</span>
+        <div class="issue-title">Sin sitemap.xml ni robots.txt</div>
+        <div class="issue-desc">Faltan los archivos base de SEO. Sin sitemap los crawlers pueden no descubrir todas las páginas. Sin robots.txt los crawlers tampoco saben qué indexar o no.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-blue"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">Todas las páginas</span>
+        <div class="issue-title">Sin preconnect a recursos externos</div>
+        <div class="issue-desc">No hay <code>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</code> ni para <code>images.unsplash.com</code>. El browser descubre estas conexiones tarde, añadiendo latencia innecesaria al primer render.</div>
+      </div>
+    </div>
+    <div class="issue">
+      <div class="issue-bar bar-blue"></div>
+      <div class="issue-content">
+        <span class="issue-tag tag-page">auto-detalle.html</span>
+        <div class="issue-title">Dependencia total de imágenes Unsplash sin fallback</div>
+        <div class="issue-desc">Si Unsplash está lento o caído, toda la galería de autos queda en blanco. No hay imagen placeholder ni fallback. Para un catálogo de inventario real, las imágenes deberían estar hosteadas localmente o en un CDN propio.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="section-note">→ Próximo paso: Ver mockups visuales de las mejoras más impactantes. Respondé en el terminal para continuar.</p>
+
+<script>
+  // Simple accordion toggle already in onclick handlers
+</script>
+
+</body>
+</html>

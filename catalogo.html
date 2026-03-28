@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Catálogo completo de Miami Luxury Motors. Filtrá por marca, precio, año, kilometraje y más. Lamborghini, Ferrari, Rolls-Royce, Bentley y otras marcas exclusivas."/>
+  <meta property="og:title" content="Catálogo — Miami Luxury Motors" />
+  <meta property="og:description" content="Filtrá y encontrá el auto de tus sueños. Superautos, SUVs de lujo, sedanes y clásicos." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=1200&q=85" />
+  <meta property="og:type" content="website" />
+  <title>Catálogo — Miami Luxury Motors</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="stylesheet" href="styles/base.css"/>
+  <link rel="stylesheet" href="styles/components.css"/>
+  <link rel="stylesheet" href="styles/catalogo.css"/>
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main class="page-content">
+
+    <!-- ── HERO MINI ── -->
+    <div class="hero-mini">
+      <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=1600&q=75" alt="Catálogo Miami Luxury Motors" class="hero-mini__bg" loading="eager"/>
+      <div class="hero-mini__overlay"></div>
+      <div class="hero-mini__content container">
+        <nav class="breadcrumb" aria-label="Navegación de migas de pan">
+          <span class="breadcrumb__item"><a href="/index.html">Inicio</a></span>
+          <span class="breadcrumb__sep" aria-hidden="true">›</span>
+          <span class="breadcrumb__item breadcrumb__item--active">Catálogo</span>
+        </nav>
+        <h1 class="hero-mini__title">Catálogo</h1>
+      </div>
+    </div>
+
+    <!-- ── CATALOG BODY ── -->
+    <section class="catalog-section">
+      <div class="container catalog-layout">
+
+        <!-- ── SIDEBAR FILTERS ── -->
+        <aside class="catalog-sidebar" id="catalog-sidebar" aria-label="Filtros de búsqueda">
+          <div class="sidebar__header">
+            <h2 class="sidebar__title">Filtros</h2>
+            <button class="sidebar__clear" id="clear-filters-btn" aria-label="Limpiar todos los filtros">
+              Limpiar todo
+            </button>
+          </div>
+
+          <!-- Active filters chips -->
+          <div class="active-filters" id="active-filters" role="status" aria-live="polite"></div>
+
+          <!-- Search -->
+          <div class="filter-group">
+            <label class="filter-group__label" for="search-input">Buscar</label>
+            <div class="search-input-wrap">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="text" id="search-input" class="search-input" placeholder="Marca, modelo..." autocomplete="off"/>
+            </div>
+          </div>
+
+          <!-- Category -->
+          <div class="filter-group">
+            <h3 class="filter-group__label">Categoría</h3>
+            <div class="filter-chips" id="filter-category" role="group" aria-label="Filtrar por categoría">
+              <button class="filter-chip filter-chip--active" data-cat="all">Todos</button>
+              <button class="filter-chip" data-cat="supercar">Superautos</button>
+              <button class="filter-chip" data-cat="suv">SUV de Lujo</button>
+              <button class="filter-chip" data-cat="sedan">Sedanes</button>
+              <button class="filter-chip" data-cat="clasico">Clásicos</button>
+            </div>
+          </div>
+
+          <!-- Brand -->
+          <div class="filter-group">
+            <h3 class="filter-group__label">Marca</h3>
+            <div class="filter-checkboxes" id="filter-marca" role="group" aria-label="Filtrar por marca">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Price range -->
+          <div class="filter-group">
+            <h3 class="filter-group__label">
+              Precio
+              <span class="filter-group__range-val" id="price-display">Cualquier precio</span>
+            </h3>
+            <div class="range-slider" id="price-slider">
+              <div class="range-track">
+                <div class="range-fill" id="price-fill"></div>
+              </div>
+              <input type="range" id="price-min" min="0" max="900000" value="0"     step="5000" class="range-input range-input--min" aria-label="Precio mínimo"/>
+              <input type="range" id="price-max" min="0" max="900000" value="900000" step="5000" class="range-input range-input--max" aria-label="Precio máximo"/>
+            </div>
+          </div>
+
+          <!-- Year range -->
+          <div class="filter-group">
+            <h3 class="filter-group__label">
+              Año
+              <span class="filter-group__range-val" id="year-display">Cualquier año</span>
+            </h3>
+            <div class="range-slider" id="year-slider">
+              <div class="range-track">
+                <div class="range-fill" id="year-fill"></div>
+              </div>
+              <input type="range" id="year-min" min="1970" max="2026" value="1970" step="1" class="range-input range-input--min" aria-label="Año mínimo"/>
+              <input type="range" id="year-max" min="1970" max="2026" value="2026" step="1" class="range-input range-input--max" aria-label="Año máximo"/>
+            </div>
+          </div>
+
+          <!-- Km max -->
+          <div class="filter-group">
+            <h3 class="filter-group__label">
+              Kilometraje máximo
+              <span class="filter-group__range-val" id="km-display">Sin límite</span>
+            </h3>
+            <div class="range-slider">
+              <div class="range-track">
+                <div class="range-fill" id="km-fill"></div>
+              </div>
+              <input type="range" id="km-max" min="0" max="100000" value="100000" step="1000" class="range-input" aria-label="Kilometraje máximo"/>
+            </div>
+          </div>
+
+          <!-- Fuel -->
+          <div class="filter-group">
+            <h3 class="filter-group__label">Combustible</h3>
+            <div class="filter-checkboxes" id="filter-fuel" role="group" aria-label="Filtrar por combustible">
+              <label class="checkbox-label">
+                <input type="checkbox" value="Nafta"   class="filter-check" data-group="fuel"/> Nafta
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" value="Híbrido" class="filter-check" data-group="fuel"/> Híbrido
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" value="Eléctrico" class="filter-check" data-group="fuel"/> Eléctrico
+              </label>
+            </div>
+          </div>
+
+          <!-- Transmission -->
+          <div class="filter-group">
+            <h3 class="filter-group__label">Transmisión</h3>
+            <div class="filter-checkboxes" id="filter-trans" role="group" aria-label="Filtrar por transmisión">
+              <label class="checkbox-label">
+                <input type="checkbox" value="Automática" class="filter-check" data-group="trans"/> Automática
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" value="Manual" class="filter-check" data-group="trans"/> Manual
+              </label>
+            </div>
+          </div>
+
+          <!-- Mobile apply button -->
+          <button class="btn btn-gold btn-full sidebar__apply-btn hide-desktop" id="apply-filters-mobile">
+            Aplicar Filtros
+          </button>
+        </aside>
+
+        <!-- ── MAIN RESULTS ── -->
+        <div class="catalog-main">
+
+          <!-- Toolbar -->
+          <div class="catalog-toolbar">
+            <div class="catalog-toolbar__left">
+              <p class="results-count" id="results-count" aria-live="polite">
+                <span id="results-num">—</span> vehículos
+              </p>
+            </div>
+            <div class="catalog-toolbar__right">
+              <select class="sort-select" id="sort-select" aria-label="Ordenar resultados">
+                <option value="default">Ordenar por...</option>
+                <option value="price-asc">Precio: Menor a Mayor</option>
+                <option value="price-desc">Precio: Mayor a Menor</option>
+                <option value="year-desc">Año: Más nuevo</option>
+                <option value="year-asc">Año: Más antiguo</option>
+                <option value="km-asc">Kilometraje: Menor</option>
+              </select>
+
+              <div class="view-toggle" role="group" aria-label="Cambiar vista">
+                <button class="view-btn view-btn--active" id="view-grid" aria-label="Vista de grilla" aria-pressed="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                </button>
+                <button class="view-btn" id="view-list" aria-label="Vista de lista" aria-pressed="false">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                </button>
+              </div>
+
+              <!-- Mobile filter toggle -->
+              <button class="mobile-filter-btn hide-desktop" id="toggle-sidebar" aria-label="Abrir filtros" aria-expanded="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="12" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="12" y1="18" x2="20" y2="18"/></svg>
+                Filtros
+              </button>
+            </div>
+          </div>
+
+          <!-- Results grid -->
+          <div class="results-grid" id="results-grid" role="feed" aria-label="Resultados del catálogo">
+            <!-- Injected by JS -->
+          </div>
+
+          <!-- Empty state -->
+          <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-state__icon">🔍</div>
+            <h3 class="empty-state__title">Sin resultados</h3>
+            <p class="empty-state__desc">No encontramos vehículos con esos filtros. Probá con otros criterios.</p>
+            <button class="btn btn-gold btn-sm" id="empty-clear-btn">Limpiar Filtros</button>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination" id="pagination" role="navigation" aria-label="Paginación"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="data/autos.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/catalogo.js"></script>
+</body>
+</html>

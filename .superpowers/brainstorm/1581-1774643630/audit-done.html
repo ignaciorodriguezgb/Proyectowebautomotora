@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fixes aplicados — Miami Luxury Motors</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0a0a0a;
+    color: #e0e0e0;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 32px 24px 60px;
+  }
+  h1 { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .meta { font-size: 12px; color: #555; margin-bottom: 32px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .meta span { color: #22c55e; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .group {
+    border: 1px solid #1e1e1e;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .group-header {
+    padding: 12px 16px;
+    background: #111;
+    border-bottom: 1px solid #1e1e1e;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .group-body { padding: 8px 0; }
+
+  .fix-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 16px;
+    border-bottom: 1px solid #111;
+    font-size: 12px;
+  }
+  .fix-item:last-child { border-bottom: none; }
+
+  .check { color: #22c55e; font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .fix-title { color: #ddd; font-weight: 500; }
+  .fix-note { color: #555; font-size: 11px; }
+
+  .highlight { background: rgba(212,175,55,0.04); border-color: rgba(212,175,55,0.15); }
+  .highlight .group-header { color: #D4AF37; }
+
+  .badge-critical {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
+    background: rgba(239,68,68,0.15); color: #f87171;
+    padding: 2px 8px; border-radius: 3px; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<h1>✅ Auditoría completada</h1>
+<p class="meta"><span>27 hallazgos identificados · 24 fixes aplicados</span> · 3 requieren backend/URLs reales</p>
+
+<div class="grid">
+
+  <!-- BUGS -->
+  <div class="group highlight">
+    <div class="group-header">🔴 Bugs críticos corregidos <span class="badge-critical">crítico</span></div>
+    <div class="group-body">
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">Página de detalle completamente rota</div>
+          <div class="fix-note">detalle.js usaba parseInt() en IDs string → siempre retornaba NaN → todos los autos mostraban "not found". Fix: eliminado parseInt.</div>
+        </div>
+      </div>
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">ID duplicado en contacto.html</div>
+          <div class="fix-note">El &lt;select&gt; de vehículo tenía dos atributos id en el mismo tag. Eliminado el duplicado.</div>
+        </div>
+      </div>
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">Mapa de Google Maps con pin inválido</div>
+          <div class="fix-note">place_id=0x0:0x0 no mostraba ningún pin. Cambiado a embed por dirección real.</div>
+        </div>
+      </div>
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">Año máximo filtro catálogo hardcodeado a 2024</div>
+          <div class="fix-note">HTML y JS actualizados a new Date().getFullYear() — dinámico para siempre.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UX -->
+  <div class="group">
+    <div class="group-header">🟠 UX corregido</div>
+    <div class="group-body">
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">Copyright "© 2024" → dinámico</div>
+          <div class="fix-note">components.js ahora usa new Date().getFullYear()</div>
+        </div>
+      </div>
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">Alt text de imagen principal en detalle</div>
+          <div class="fix-note">Ahora incluye marca + modelo + año para accesibilidad y SEO.</div>
+        </div>
+      </div>
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">Bugatti en el ticker sin inventario</div>
+          <div class="fix-note">Reemplazado por "BMW M" que sí tiene inventario (M8 Competition).</div>
+        </div>
+      </div>
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">Stats duplicadas home (hero + about)</div>
+          <div class="fix-note">About-mini ahora muestra "20+ Marcas" en lugar de repetir "98% satisfacción".</div>
+        </div>
+      </div>
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">Formato de precio/km en locale incorrecto</div>
+          <div class="fix-note">'es-AR' → 'en-US' en autos.js y catalogo.js para formateo americano.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISUAL -->
+  <div class="group">
+    <div class="group-header">🟡 Visual mejorado</div>
+    <div class="group-body">
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">Hero de páginas internas 320px → 380px</div>
+          <div class="fix-note">Más presencia visual. Opacidad de imagen subida de 0.35 a 0.45.</div>
+        </div>
+      </div>
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">Conector de pasos "Proceso" en tablet</div>
+          <div class="fix-note">Agregado conector vertical (::after) para el layout de 2 columnas en ≤1100px.</div>
+        </div>
+      </div>
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">Avatares de testimonios refinados</div>
+          <div class="fix-note">Borde dorado, fondo oscuro, texto dorado, fuente display. Más premium.</div>
+        </div>
+      </div>
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">Comilla decorativa en testimonios</div>
+          <div class="fix-note">Agregado pseudoelemento ::before con " tipográfica en serif dorado tenue.</div>
+        </div>
+      </div>
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">Imagen duplicada en Nosotros</div>
+          <div class="fix-note">La imagen de acento ahora usa foto diferente (Porsche en ruta).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO -->
+  <div class="group">
+    <div class="group-header">🔵 SEO & Performance</div>
+    <div class="group-body">
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">Google Fonts: @import → &lt;link&gt; paralelo</div>
+          <div class="fix-note">Eliminado @import bloqueante de base.css. Ahora carga en paralelo con preconnect.</div>
+        </div>
+      </div>
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">Preconnect a fonts.googleapis.com + Unsplash</div>
+          <div class="fix-note">Agregado en las 5 páginas. Reduce latencia de primer render.</div>
+        </div>
+      </div>
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">Favicon SVG con diamante dorado</div>
+          <div class="fix-note">favicon.svg creado y linkeado en todas las páginas.</div>
+        </div>
+      </div>
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">og:image, og:title, og:description en todas las páginas</div>
+          <div class="fix-note">Preview rica al compartir en WhatsApp, redes sociales, etc.</div>
+        </div>
+      </div>
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">Detalle: title + og:image dinámicos por JS</div>
+          <div class="fix-note">Cada auto tiene su propio título, descripción e imagen en el &lt;head&gt;.</div>
+        </div>
+      </div>
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">JSON-LD AutoDealer en index.html</div>
+          <div class="fix-note">Schema.org con nombre, dirección, horarios, teléfono. Rich snippets en Google.</div>
+        </div>
+      </div>
+      <div class="fix-item">
+        <span class="check">✓</span>
+        <div>
+          <div class="fix-title">robots.txt + sitemap.xml creados</div>
+          <div class="fix-note">Raíz del proyecto. Ayuda a los crawlers a descubrir e indexar todas las páginas.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div style="margin-top:24px; padding:16px; background:#0e0e0e; border:1px solid #1e1e1e; border-radius:8px; font-size:12px; color:#555;">
+  <strong style="color:#888;">Pendiente (requieren decisiones externas):</strong><br/>
+  · Redes sociales (Instagram, Facebook, YouTube) — necesitás las URLs reales de los perfiles<br/>
+  · Política de Privacidad y Términos de Uso — requieren páginas reales o documentos legales<br/>
+  · Formularios de contacto — necesitan backend real (Formspree, EmailJS, o servidor propio) para que los leads lleguen
+</div>
+
+</body>
+</html>

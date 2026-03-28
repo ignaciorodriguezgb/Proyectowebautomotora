@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Miami Luxury Motors — La selección más exclusiva de autos de lujo y exóticos. Lamborghini, Ferrari, Rolls-Royce, Bentley y más. Visitá nuestro showroom en Miami." />
+  <meta property="og:title" content="Miami Luxury Motors — Autos de Lujo & Exóticos" />
+  <meta property="og:description" content="Descubrí nuestra colección de superautos, SUVs de lujo y clásicos exclusivos. La experiencia de lo extraordinario." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1200&q=85" />
+  <meta property="og:type" content="website" />
+  <title>Miami Luxury Motors — Autos de Lujo &amp; Exóticos</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/home.css" />
+</head>
+<body>
+
+  <!-- Loader -->
+  <div id="page-loader" aria-hidden="true">
+    <div class="loader-logo">
+      <svg viewBox="0 0 220 52" width="220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#8a7118"/>
+            <stop offset="50%" stop-color="#D4AF37"/>
+            <stop offset="100%" stop-color="#8a7118"/>
+          </linearGradient>
+        </defs>
+        <text x="110" y="48" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="6" fill="url(#lg)">MIAMI LUXURY MOTORS</text>
+        <line x1="10" y1="26" x2="210" y2="26" stroke="url(#lg)" stroke-width="0.5" opacity="0.4"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Navbar (injected) -->
+  <div id="navbar-container"></div>
+
+  <main>
+
+    <!-- ══════════════ HERO ══════════════ -->
+    <section class="hero" id="home" aria-label="Hero — Miami Luxury Motors">
+      <div class="hero__bg-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1920&q=85"
+          alt="Ferrari supercar en la oscuridad"
+          class="hero__bg-img"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="hero__bg-overlay"></div>
+      </div>
+
+      <div class="hero__content container">
+        <p class="hero__eyebrow reveal reveal-d1">Miami Luxury Motors</p>
+        <h1 class="hero__title">
+          <span class="hero__title-line reveal reveal-d2">Donde el</span>
+          <span class="hero__title-line hero__title-line--gold reveal reveal-d3">Lujo</span>
+          <span class="hero__title-line reveal reveal-d4">Se Conduce</span>
+        </h1>
+        <p class="hero__subtitle reveal reveal-d5">
+          La colección más exclusiva de superautos, SUVs y clásicos en Miami.<br class="hide-mobile" />
+          Cada vehículo, una obra de ingeniería y pasión.
+        </p>
+        <div class="hero__ctas reveal reveal-d5">
+          <a href="/catalogo.html" class="btn btn-gold btn-lg" id="hero-cta-catalogo">
+            Ver Catálogo
+            <span class="btn-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+          <a href="/nosotros.html" class="btn btn-white btn-lg" id="hero-cta-nosotros">Conocer la Historia</a>
+        </div>
+      </div>
+
+      <div class="hero__scroll-hint" aria-hidden="true">
+        <div class="hero__scroll-line"></div>
+        <span>SCROLL</span>
+      </div>
+
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-count="15">0</span><span class="hero__stat-plus">+</span>
+          <span class="hero__stat-label">Años de Experiencia</span>
+        </div>
+        <div class="hero__stat-sep" aria-hidden="true"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-count="800">0</span><span class="hero__stat-plus">+</span>
+          <span class="hero__stat-label">Vehículos Entregados</span>
+        </div>
+        <div class="hero__stat-sep" aria-hidden="true"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-count="98">0</span><span class="hero__stat-plus">%</span>
+          <span class="hero__stat-label">Clientes Satisfechos</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ BRAND TICKER ══════════════ -->
+    <section class="brand-ticker" aria-label="Marcas disponibles">
+      <div class="brand-ticker__mask">
+        <div class="brand-ticker__track">
+          <div class="brand-ticker__list" aria-hidden="true">
+            <!-- Lamborghini: charging bull in hexagonal shield -->
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 50 42" height="24" class="brand-ticker__logo" aria-label="Lamborghini" fill="none" stroke="currentColor">
+                <path d="M25 2 L48 11 L44 38 L25 42 L6 38 L2 11 Z" stroke-width="1.5"/>
+                <ellipse cx="28" cy="25" rx="12" ry="8" fill="currentColor" stroke="none"/>
+                <ellipse cx="14" cy="21" rx="8" ry="6" fill="currentColor" stroke="none" transform="rotate(-8 14 21)"/>
+                <path d="M8 17 Q1 9 5 5 Q9 11 12 17 Z" fill="currentColor" stroke="none"/>
+                <circle cx="11" cy="21" r="1.5"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+            <!-- Ferrari: prancing horse in shield -->
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 36 48" height="28" class="brand-ticker__logo" aria-label="Ferrari" fill="currentColor">
+                <path d="M18 2 L34 8 L34 30 Q34 44 18 48 Q2 44 2 30 L2 8 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M22 37 Q29 34 27 25 Q25 18 21 16 Q17 17 16 23 Q15 30 17 37 Z"/>
+                <path d="M19 18 Q16 12 18 7 Q22 7 23 12 Q22 15 21 18 Z"/>
+                <path d="M17 25 Q12 21 10 15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M25 36 Q25 41 23 46" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M27 34 Q29 38 29 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M28 27 Q34 22 32 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+            <!-- Rolls-Royce: RR monogram badge -->
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 50 34" height="24" class="brand-ticker__logo" aria-label="Rolls-Royce" fill="none" stroke="currentColor">
+                <rect x="2" y="2" width="46" height="30" rx="5" stroke-width="1.5"/>
+                <path d="M9 26 L9 8 Q19 8 19 14 Q19 20 9 20 L18 26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M24 26 L24 8 Q34 8 34 14 Q34 20 24 20 L33 26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+            <!-- Bentley: wings with B -->
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 88 28" height="22" class="brand-ticker__logo" aria-label="Bentley" fill="none" stroke="currentColor">
+                <path d="M39 14 Q30 5 12 7" stroke-width="2" stroke-linecap="round"/>
+                <path d="M39 14 Q26 12 6 16" stroke-width="2" stroke-linecap="round"/>
+                <path d="M39 18 Q28 23 10 23" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="44" cy="14" r="10" stroke-width="1.5"/>
+                <text x="44" y="19" text-anchor="middle" font-size="13" font-weight="bold" font-family="Georgia,serif" fill="currentColor" stroke="none">B</text>
+                <path d="M49 14 Q58 5 76 7" stroke-width="2" stroke-linecap="round"/>
+                <path d="M49 14 Q62 12 82 16" stroke-width="2" stroke-linecap="round"/>
+                <path d="M49 18 Q60 23 78 23" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+            <!-- McLaren: speed sweep mark -->
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 72 32" height="20" class="brand-ticker__logo" aria-label="McLaren" fill="currentColor">
+                <path d="M4 28 Q36 2 68 6 L68 14 Q36 12 6 30 Z"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+            <!-- Porsche: horse in crest -->
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 36 46" height="28" class="brand-ticker__logo" aria-label="Porsche" fill="currentColor">
+                <path d="M18 2 L34 8 L34 30 Q34 44 18 46 Q2 44 2 30 L2 8 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M14 38 Q22 35 20 27 Q18 20 14 18 Q10 19 10 25 Q10 32 12 38 Z"/>
+                <path d="M16 20 Q20 14 18 9 Q14 9 13 14 Q14 17 15 20 Z"/>
+                <path d="M21 28 Q27 24 29 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M12 38 L10 44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M16 38 L16 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+            <!-- Aston Martin: wings with AM -->
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 100 26" height="20" class="brand-ticker__logo" aria-label="Aston Martin" fill="none" stroke="currentColor">
+                <path d="M43 13 Q32 4 10 6" stroke-width="2" stroke-linecap="round"/>
+                <path d="M43 13 Q30 11 6 14" stroke-width="2" stroke-linecap="round"/>
+                <path d="M43 18 Q32 22 10 22" stroke-width="2" stroke-linecap="round"/>
+                <rect x="40" y="4" width="20" height="16" rx="2" stroke-width="1.5"/>
+                <text x="50" y="17" text-anchor="middle" font-size="9" font-weight="bold" font-family="Arial,sans-serif" fill="currentColor" stroke="none">AM</text>
+                <path d="M60 13 Q70 4 90 6" stroke-width="2" stroke-linecap="round"/>
+                <path d="M60 13 Q72 11 96 14" stroke-width="2" stroke-linecap="round"/>
+                <path d="M60 18 Q70 22 90 22" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+            <!-- Mercedes-AMG: three-pointed star in circle -->
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 50 50" height="26" class="brand-ticker__logo" aria-label="Mercedes-AMG" fill="none" stroke="currentColor" stroke-linecap="round">
+                <circle cx="25" cy="25" r="22" stroke-width="1.5"/>
+                <line x1="25" y1="3" x2="25" y2="25" stroke-width="3"/>
+                <line x1="44.1" y1="36" x2="25" y2="25" stroke-width="3"/>
+                <line x1="5.9" y1="36" x2="25" y2="25" stroke-width="3"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+            <!-- Maserati: trident -->
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 38 54" height="30" class="brand-ticker__logo" aria-label="Maserati" fill="currentColor">
+                <path d="M16 54 L16 32 L8 32 L6 8 L10 6 L12 30 L16 30 L16 4 L22 4 L22 30 L26 30 L28 6 L32 8 L30 32 L22 32 L22 54 Z"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+            <!-- BMW M: roundel -->
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 50 50" height="26" class="brand-ticker__logo" aria-label="BMW M" fill="none" stroke="currentColor">
+                <circle cx="25" cy="25" r="22" stroke-width="1.5"/>
+                <circle cx="25" cy="25" r="14" stroke-width="1"/>
+                <line x1="25" y1="3" x2="25" y2="47" stroke-width="1.5"/>
+                <line x1="3" y1="25" x2="47" y2="25" stroke-width="1.5"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+            <!-- Duplicate set for seamless loop -->
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 50 42" height="24" class="brand-ticker__logo" aria-label="Lamborghini" fill="none" stroke="currentColor">
+                <path d="M25 2 L48 11 L44 38 L25 42 L6 38 L2 11 Z" stroke-width="1.5"/>
+                <ellipse cx="28" cy="25" rx="12" ry="8" fill="currentColor" stroke="none"/>
+                <ellipse cx="14" cy="21" rx="8" ry="6" fill="currentColor" stroke="none" transform="rotate(-8 14 21)"/>
+                <path d="M8 17 Q1 9 5 5 Q9 11 12 17 Z" fill="currentColor" stroke="none"/>
+                <circle cx="11" cy="21" r="1.5"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 36 48" height="28" class="brand-ticker__logo" aria-label="Ferrari" fill="currentColor">
+                <path d="M18 2 L34 8 L34 30 Q34 44 18 48 Q2 44 2 30 L2 8 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M22 37 Q29 34 27 25 Q25 18 21 16 Q17 17 16 23 Q15 30 17 37 Z"/>
+                <path d="M19 18 Q16 12 18 7 Q22 7 23 12 Q22 15 21 18 Z"/>
+                <path d="M17 25 Q12 21 10 15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M25 36 Q25 41 23 46" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M27 34 Q29 38 29 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M28 27 Q34 22 32 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 50 34" height="24" class="brand-ticker__logo" aria-label="Rolls-Royce" fill="none" stroke="currentColor">
+                <rect x="2" y="2" width="46" height="30" rx="5" stroke-width="1.5"/>
+                <path d="M9 26 L9 8 Q19 8 19 14 Q19 20 9 20 L18 26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M24 26 L24 8 Q34 8 34 14 Q34 20 24 20 L33 26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 88 28" height="22" class="brand-ticker__logo" aria-label="Bentley" fill="none" stroke="currentColor">
+                <path d="M39 14 Q30 5 12 7" stroke-width="2" stroke-linecap="round"/>
+                <path d="M39 14 Q26 12 6 16" stroke-width="2" stroke-linecap="round"/>
+                <path d="M39 18 Q28 23 10 23" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="44" cy="14" r="10" stroke-width="1.5"/>
+                <text x="44" y="19" text-anchor="middle" font-size="13" font-weight="bold" font-family="Georgia,serif" fill="currentColor" stroke="none">B</text>
+                <path d="M49 14 Q58 5 76 7" stroke-width="2" stroke-linecap="round"/>
+                <path d="M49 14 Q62 12 82 16" stroke-width="2" stroke-linecap="round"/>
+                <path d="M49 18 Q60 23 78 23" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 72 32" height="20" class="brand-ticker__logo" aria-label="McLaren" fill="currentColor">
+                <path d="M4 28 Q36 2 68 6 L68 14 Q36 12 6 30 Z"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 36 46" height="28" class="brand-ticker__logo" aria-label="Porsche" fill="currentColor">
+                <path d="M18 2 L34 8 L34 30 Q34 44 18 46 Q2 44 2 30 L2 8 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M14 38 Q22 35 20 27 Q18 20 14 18 Q10 19 10 25 Q10 32 12 38 Z"/>
+                <path d="M16 20 Q20 14 18 9 Q14 9 13 14 Q14 17 15 20 Z"/>
+                <path d="M21 28 Q27 24 29 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M12 38 L10 44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M16 38 L16 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 100 26" height="20" class="brand-ticker__logo" aria-label="Aston Martin" fill="none" stroke="currentColor">
+                <path d="M43 13 Q32 4 10 6" stroke-width="2" stroke-linecap="round"/>
+                <path d="M43 13 Q30 11 6 14" stroke-width="2" stroke-linecap="round"/>
+                <path d="M43 18 Q32 22 10 22" stroke-width="2" stroke-linecap="round"/>
+                <rect x="40" y="4" width="20" height="16" rx="2" stroke-width="1.5"/>
+                <text x="50" y="17" text-anchor="middle" font-size="9" font-weight="bold" font-family="Arial,sans-serif" fill="currentColor" stroke="none">AM</text>
+                <path d="M60 13 Q70 4 90 6" stroke-width="2" stroke-linecap="round"/>
+                <path d="M60 13 Q72 11 96 14" stroke-width="2" stroke-linecap="round"/>
+                <path d="M60 18 Q70 22 90 22" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 50 50" height="26" class="brand-ticker__logo" aria-label="Mercedes-AMG" fill="none" stroke="currentColor" stroke-linecap="round">
+                <circle cx="25" cy="25" r="22" stroke-width="1.5"/>
+                <line x1="25" y1="3" x2="25" y2="25" stroke-width="3"/>
+                <line x1="44.1" y1="36" x2="25" y2="25" stroke-width="3"/>
+                <line x1="5.9" y1="36" x2="25" y2="25" stroke-width="3"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 38 54" height="30" class="brand-ticker__logo" aria-label="Maserati" fill="currentColor">
+                <path d="M16 54 L16 32 L8 32 L6 8 L10 6 L12 30 L16 30 L16 4 L22 4 L22 30 L26 30 L28 6 L32 8 L30 32 L22 32 L22 54 Z"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+            <span class="brand-ticker__item">
+              <svg viewBox="0 0 50 50" height="26" class="brand-ticker__logo" aria-label="BMW M" fill="none" stroke="currentColor">
+                <circle cx="25" cy="25" r="22" stroke-width="1.5"/>
+                <circle cx="25" cy="25" r="14" stroke-width="1"/>
+                <line x1="25" y1="3" x2="25" y2="47" stroke-width="1.5"/>
+                <line x1="3" y1="25" x2="47" y2="25" stroke-width="1.5"/>
+              </svg>
+            </span>
+            <span class="brand-ticker__sep">◆</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ FEATURED CARS ══════════════ -->
+    <section class="featured section" id="featured">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Inventario Exclusivo</span>
+          <h2 class="section-title">Vehículos Destacados</h2>
+          <div class="gold-divider gold-divider--center">
+            <div class="gold-divider__line"></div>
+            <div class="gold-divider__diamond"></div>
+            <div class="gold-divider__line"></div>
+          </div>
+          <p class="section-desc">Seleccionados con el más estricto criterio de calidad, exclusividad y actuación.</p>
+        </div>
+
+        <div class="featured-grid" id="featured-grid">
+          <!-- Injected by JS from autos.js -->
+          <div class="featured-grid__loading">
+            <div class="loading-dots"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+
+        <div class="text-center reveal" style="margin-top:56px">
+          <a href="/catalogo.html" class="btn btn-outline btn-lg" id="home-see-all">
+            Ver Todo el Catálogo
+            <span class="btn-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ QUOTE PARALLAX ══════════════ -->
+    <section class="home-quote" aria-label="Filosofía de Miami Luxury Motors">
+      <div class="home-quote__bg-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920&q=80"
+          alt="Porsche en ruta al atardecer"
+          class="home-quote__bg"
+          loading="lazy"
+        />
+        <div class="home-quote__overlay"></div>
+      </div>
+      <div class="container home-quote__content reveal">
+        <p class="home-quote__text">
+          "No vendemos autos.<br />
+          <em>Entregamos experiencias que definen una vida."</em>
+        </p>
+        <span class="home-quote__author">— Miami Luxury Motors</span>
+      </div>
+    </section>
+
+    <!-- ══════════════ ABOUT MINI ══════════════ -->
+    <section class="about-mini section" id="about-mini">
+      <div class="container about-mini__grid">
+        <div class="about-mini__media reveal">
+          <div class="about-mini__img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900&q=85"
+              alt="Showroom Miami Luxury Motors"
+              loading="lazy"
+            />
+          </div>
+          <div class="about-mini__img-accent" aria-hidden="true"></div>
+        </div>
+
+        <div class="about-mini__copy">
+          <span class="eyebrow reveal">Nuestra Historia</span>
+          <h2 class="section-title reveal">Más de 15 Años<br />Definiendo el Lujo</h2>
+          <div class="gold-divider reveal">
+            <div class="gold-divider__line"></div>
+            <div class="gold-divider__diamond"></div>
+            <div class="gold-divider__line"></div>
+          </div>
+          <p class="about-mini__text reveal">
+            Miami Luxury Motors nació de una pasión genuina por los automóviles extraordinarios. Desde 2009, somos el destino de referencia en el sur de Florida para quienes exigen lo mejor: selección impecable, asesoramiento personalizado y una experiencia de compra que va más allá de lo transaccional.
+          </p>
+          <div class="about-mini__stats reveal">
+            <div class="about-mini__stat">
+              <span class="about-mini__stat-val" data-count="15">0</span><span>+</span>
+              <span>Años</span>
+            </div>
+            <div class="about-mini__stat">
+              <span class="about-mini__stat-val" data-count="800">0</span><span>+</span>
+              <span>Vehículos</span>
+            </div>
+            <div class="about-mini__stat">
+              <span class="about-mini__stat-val" data-count="20">0</span><span>+</span>
+              <span>Marcas</span>
+            </div>
+          </div>
+          <div class="reveal" style="margin-top:var(--space-8)">
+            <a href="/nosotros.html" class="btn btn-gold" id="home-about-cta">
+              Conocer Más
+              <span class="btn-arrow">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ PROCESS ══════════════ -->
+    <section class="process section" id="process">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Simple y Transparente</span>
+          <h2 class="section-title">Tu Camino al Auto Ideal</h2>
+          <div class="gold-divider gold-divider--center">
+            <div class="gold-divider__line"></div>
+            <div class="gold-divider__diamond"></div>
+            <div class="gold-divider__line"></div>
+          </div>
+        </div>
+
+        <div class="process__grid">
+          <div class="process__step reveal reveal-d1" id="process-1">
+            <div class="process__step-num">01</div>
+            <div class="process__step-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </div>
+            <h3 class="process__step-title">Explorá</h3>
+            <p class="process__step-desc">Navegá nuestro catálogo online o visitá el showroom. Cada auto puede verse en detalle, con fotos y especificaciones completas.</p>
+          </div>
+
+          <div class="process__step reveal reveal-d2" id="process-2">
+            <div class="process__step-num">02</div>
+            <div class="process__step-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            </div>
+            <h3 class="process__step-title">Consultá</h3>
+            <p class="process__step-desc">Nuestros asesores te acompañan con información técnica, historial del vehículo, y opciones de financiamiento a medida.</p>
+          </div>
+
+          <div class="process__step reveal reveal-d3" id="process-3">
+            <div class="process__step-num">03</div>
+            <div class="process__step-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <h3 class="process__step-title">Test Drive</h3>
+            <p class="process__step-desc">Agendá un test drive sin compromiso. Sentí la potencia, el lujo y la precisión antes de tomar cualquier decisión.</p>
+          </div>
+
+          <div class="process__step reveal reveal-d4" id="process-4">
+            <div class="process__step-num">04</div>
+            <div class="process__step-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h3 class="process__step-title">Disfrutá</h3>
+            <p class="process__step-desc">Cerramos los papeles con total transparencia. Entrega personalizada y seguimiento post-venta incluido.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ TESTIMONIALS ══════════════ -->
+    <section class="testimonials section" id="testimonials">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Clientes que Confían</span>
+          <h2 class="section-title">Lo que Dicen</h2>
+          <div class="gold-divider gold-divider--center">
+            <div class="gold-divider__line"></div>
+            <div class="gold-divider__diamond"></div>
+            <div class="gold-divider__line"></div>
+          </div>
+        </div>
+
+        <div class="testimonials__grid">
+          <blockquote class="testimonial reveal reveal-d1">
+            <div class="testimonial__stars" aria-label="5 estrellas">★★★★★</div>
+            <p class="testimonial__text">"La experiencia más increíble que tuve comprando un auto. El Lamborghini Urus S superó todas mis expectativas y el servicio fue impecable de principio a fin."</p>
+            <footer class="testimonial__author">
+              <div class="testimonial__author-avatar">RG</div>
+              <div>
+                <strong>Rodrigo Gutiérrez</strong>
+                <span>CEO, Gutiérrez Capital</span>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial reveal reveal-d2">
+            <div class="testimonial__stars" aria-label="5 estrellas">★★★★★</div>
+            <p class="testimonial__text">"Encontré mi Ferrari 308 GTS de colección aquí. El equipo conoce cada detalle del vehículo. La documentation fue perfecta y la entrega fue una ceremonia de lujo."</p>
+            <footer class="testimonial__author">
+              <div class="testimonial__author-avatar">MV</div>
+              <div>
+                <strong>Michael Vásquez</strong>
+                <span>Coleccionista Privado</span>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial reveal reveal-d3">
+            <div class="testimonial__stars" aria-label="5 estrellas">★★★★★</div>
+            <p class="testimonial__text">"Compré mi Rolls-Royce Cullinan Black Badge aquí después de buscar meses. El trato personalizado y la transparencia en cada paso hicieron la diferencia."</p>
+            <footer class="testimonial__author">
+              <div class="testimonial__author-avatar">SL</div>
+              <div>
+                <strong>Sophia Laurent</strong>
+                <span>Empresaria</span>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ CTA FINAL ══════════════ -->
+    <section class="cta-final" aria-label="Llamado a la acción final">
+      <div class="cta-final__bg-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1621135802920-133df287f89c?w=1920&q=80"
+          alt="Lamborghini en la noche"
+          class="cta-final__bg"
+          loading="lazy"
+        />
+        <div class="cta-final__overlay"></div>
+      </div>
+      <div class="container cta-final__content reveal">
+        <span class="eyebrow">¿Listo para el siguiente nivel?</span>
+        <h2 class="cta-final__title">Tu Auto de Ensueño<br />Te Está Esperando</h2>
+        <div class="cta-final__actions">
+          <a href="/catalogo.html" class="btn btn-gold btn-lg" id="cta-final-catalogo">Ver Inventario</a>
+          <a href="/contacto.html" class="btn btn-white btn-lg" id="cta-final-contacto">Hablar con un Asesor</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (injected) -->
+  <div id="footer-container"></div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoDealer",
+    "name": "Miami Luxury Motors",
+    "description": "La selección más exclusiva de autos de lujo y exóticos en Miami, Florida.",
+    "url": "https://miamiluxurymotors.com",
+    "telephone": "+13051234567",
+    "email": "info@miamiluxurymotors.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1250 NW 22nd Street",
+      "addressLocality": "Miami",
+      "addressRegion": "FL",
+      "postalCode": "33142",
+      "addressCountry": "US"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:30", "closes": "19:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "17:00" }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/miamiluxurymotors",
+      "https://www.facebook.com/miamiluxurymotors"
+    ]
+  }
+  </script>
+  <script src="data/autos.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

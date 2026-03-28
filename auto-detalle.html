@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Detalle completo del vehículo — Miami Luxury Motors. Galería de imágenes, especificaciones técnicas completas y formulario de consulta."/>
+  <meta property="og:type" content="website" />
+  <title>Detalle del Vehículo — Miami Luxury Motors</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="stylesheet" href="styles/base.css"/>
+  <link rel="stylesheet" href="styles/components.css"/>
+  <link rel="stylesheet" href="styles/detalle.css"/>
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main class="page-content detail-page">
+
+    <!-- Dynamic content injected by detalle.js -->
+    <div id="detail-loading" class="detail-loading">
+      <div class="loading-dots"><span></span><span></span><span></span></div>
+    </div>
+
+    <div id="detail-content" hidden>
+
+      <!-- ── BREADCRUMB ── -->
+      <div class="detail-breadcrumb">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb" id="detail-breadcrumb">
+            <span class="breadcrumb__item"><a href="/index.html">Inicio</a></span>
+            <span class="breadcrumb__sep">›</span>
+            <span class="breadcrumb__item"><a href="/catalogo.html">Catálogo</a></span>
+            <span class="breadcrumb__sep">›</span>
+            <span class="breadcrumb__item breadcrumb__item--active" id="breadcrumb-name"></span>
+          </nav>
+        </div>
+      </div>
+
+      <!-- ── MAIN LAYOUT ── -->
+      <div class="detail-layout container">
+
+        <!-- ── LEFT: Gallery + Info ── -->
+        <div class="detail-left">
+
+          <!-- Gallery -->
+          <div class="gallery">
+            <div class="gallery__main">
+              <img id="gallery-main-img" src="" alt="" class="gallery__main-img"/>
+              <div class="gallery__main-overlay">
+                <div class="gallery__nav">
+                  <button class="gallery__nav-btn" id="gallery-prev" aria-label="Imagen anterior">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                  </button>
+                  <span class="gallery__counter" id="gallery-counter">1 / 4</span>
+                  <button class="gallery__nav-btn" id="gallery-next" aria-label="Imagen siguiente">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="gallery__thumbs" id="gallery-thumbs" role="list"></div>
+          </div>
+
+          <!-- Car Info -->
+          <div class="detail-info">
+            <div class="detail-info__top">
+              <div class="detail-info__badges" id="detail-badges"></div>
+              <div class="detail-info__header">
+                <div class="detail-info__brand-row">
+                  <span class="brand-dot"></span>
+                  <span class="detail-brand" id="detail-brand"></span>
+                </div>
+                <h1 class="detail-title" id="detail-title"></h1>
+              </div>
+            </div>
+
+            <!-- Key specs bar -->
+            <div class="key-specs" id="key-specs"></div>
+
+            <!-- Description -->
+            <div class="detail-desc-section">
+              <h2 class="detail-section-title">Descripción</h2>
+              <p class="detail-desc" id="detail-desc"></p>
+            </div>
+
+            <!-- Full specs table -->
+            <div class="detail-specs-section">
+              <h2 class="detail-section-title">Especificaciones Técnicas</h2>
+              <div class="specs-table" id="specs-table" role="table"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── RIGHT: Price + Contact (sticky) ── -->
+        <div class="detail-right">
+          <div class="detail-sidebar">
+            <div class="detail-sidebar__price-block">
+              <span class="detail-sidebar__label">Precio</span>
+              <span class="detail-sidebar__price" id="sidebar-price"></span>
+              <span class="detail-sidebar__sub" id="sidebar-sub"></span>
+            </div>
+
+            <div class="detail-sidebar__actions">
+              <a href="https://wa.me/13051234567" target="_blank" rel="noopener" class="btn btn-gold btn-full" id="sidebar-wa">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Consultar por WhatsApp
+              </a>
+              <a href="/contacto.html" class="btn btn-outline btn-full" id="sidebar-form-btn">
+                Enviar Consulta
+              </a>
+              <button class="btn btn-white btn-full btn-sm" id="sidebar-test-drive">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Agendar Test Drive
+              </button>
+            </div>
+
+            <div class="detail-sidebar__divider"></div>
+
+            <!-- Mini contact form -->
+            <form class="sidebar-form" id="sidebar-form" novalidate>
+              <h3 class="sidebar-form__title">¿Tenés una Pregunta?</h3>
+              <div class="form-group">
+                <input type="text"  name="name"  class="form-input" placeholder="Tu nombre *" required id="sf-name"/>
+              </div>
+              <div class="form-group">
+                <input type="tel"   name="phone" class="form-input" placeholder="WhatsApp / Teléfono" id="sf-phone"/>
+              </div>
+              <div class="form-group">
+                <input type="email" name="email" class="form-input" placeholder="Email *" required id="sf-email"/>
+              </div>
+              <div class="form-group">
+                <textarea name="msg" class="form-textarea" rows="3" placeholder="Tu consulta..." id="sf-msg"></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold btn-full btn-sm">Enviar →</button>
+              <div class="sidebar-form__success" id="sf-success" hidden>
+                <span class="text-gold">✦</span> Recibimos tu consulta. Te contactamos pronto.
+              </div>
+            </form>
+
+            <!-- Share -->
+            <div class="detail-sidebar__share">
+              <span class="detail-sidebar__share-label">Compartir</span>
+              <div class="share-btns">
+                <button class="share-btn" id="share-wa" aria-label="Compartir por WhatsApp">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </button>
+                <button class="share-btn" id="share-copy" aria-label="Copiar enlace">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── RELATED CARS ── -->
+      <section class="related-section section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">También te Puede Interesar</span>
+            <h2 class="section-title">Vehículos Relacionados</h2>
+            <div class="gold-divider gold-divider--center">
+              <div class="gold-divider__line"></div>
+              <div class="gold-divider__diamond"></div>
+              <div class="gold-divider__line"></div>
+            </div>
+          </div>
+          <div class="related-grid" id="related-grid"></div>
+        </div>
+      </section>
+
+    </div><!-- /detail-content -->
+
+    <!-- Not found -->
+    <div id="detail-not-found" hidden class="not-found">
+      <div class="container not-found__inner">
+        <h2 class="not-found__title">Vehículo no encontrado</h2>
+        <p class="not-found__desc">El vehículo que buscás no está disponible o fue removido del catálogo.</p>
+        <a href="/catalogo.html" class="btn btn-gold">Ver Catálogo Completo</a>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="data/autos.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/detalle.js"></script>
+</body>
+</html>
